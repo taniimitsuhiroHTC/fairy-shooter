@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fairy Ribbon Shooter</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Fairy Ribbon Shooter">
+      <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div class="brand">
+          <span class="mark">✦</span>
+          <span>Fairy Ribbon Shooter</span>
+        </div>
+        <div class="meters">
+          <div class="meter">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="meter hearts" id="hearts" aria-label="ライフ">♡ ♡ ♡</div>
+          <div class="meter">
+            <span>Magic</span>
+            <strong id="magic">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="start-panel" id="startPanel">
+        <div class="panel-inner">
+          <p class="kicker">おとぎの国の横スクロールシューティング</p>
+          <h1>Fairy Ribbon Shooter</h1>
+          <p class="copy">
+            リボンの魔法で夜の雲をきらきらに変えて、星のかけらを集めよう。
+          </p>
+          <div class="actions">
+            <button id="startButton" type="button">Start</button>
+            <button id="howButton" type="button" aria-expanded="false">Controls</button>
+          </div>
+          <p class="controls" id="controlsText">
+            移動: WASD / 矢印キー / ドラッグ　ショット: Space / タップ　特別魔法: Shift
+          </p>
+        </div>
+      </section>
+
+      <section class="touch-controls" aria-label="タッチ操作">
+        <button id="magicButton" type="button" aria-label="特別魔法">✦</button>
+        <button id="shootButton" type="button" aria-label="ショット">♡</button>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>

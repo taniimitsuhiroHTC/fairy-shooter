@@ -1,0 +1,266 @@
+:root {
+  color-scheme: light;
+  --rose: #ff76a8;
+  --rose-dark: #c93f76;
+  --mint: #9de7d7;
+  --sky: #7ec8ff;
+  --violet: #a58bff;
+  --ink: #4b365f;
+  --cream: #fff8ee;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.98), transparent 18rem),
+    linear-gradient(135deg, #f9d9e9 0%, #c9ebff 45%, #e9d8ff 100%);
+  font-family:
+    "Trebuchet MS",
+    "Hiragino Maru Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+  color: var(--ink);
+}
+
+button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.game-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  pointer-events: none;
+}
+
+.brand,
+.meter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 16px 40px rgba(108, 82, 142, 0.16);
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  gap: 0.55rem;
+  padding: 0.55rem 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--rose-dark);
+}
+
+.meters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.meter {
+  gap: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.meter span {
+  color: #806a8f;
+}
+
+.meter strong {
+  min-width: 3ch;
+  text-align: right;
+  color: var(--rose-dark);
+}
+
+.hearts {
+  min-width: 6.7rem;
+  justify-content: center;
+  color: var(--rose-dark);
+  font-size: 1.2rem;
+}
+
+.start-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(255, 250, 255, 0.24), rgba(255, 246, 251, 0.54));
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+.start-panel.hidden {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.panel-inner {
+  width: min(36rem, 92vw);
+  padding: clamp(1.25rem, 5vw, 2.4rem);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: 0 28px 80px rgba(106, 76, 132, 0.24);
+  text-align: center;
+  backdrop-filter: blur(18px);
+}
+
+.kicker {
+  margin: 0 0 0.7rem;
+  color: var(--rose-dark);
+  font-weight: 900;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 7vw, 4.7rem);
+  line-height: 0.96;
+  color: #6d4ba3;
+  text-wrap: balance;
+}
+
+.copy {
+  margin: 1rem auto 0;
+  max-width: 28rem;
+  line-height: 1.8;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.45rem;
+}
+
+.actions button {
+  min-width: 7.5rem;
+  min-height: 3rem;
+  border-radius: 999px;
+  color: white;
+  font-weight: 900;
+  box-shadow: 0 14px 24px rgba(201, 63, 118, 0.24);
+}
+
+#startButton {
+  background: linear-gradient(135deg, var(--rose), #ff9a6f);
+}
+
+#howButton {
+  background: linear-gradient(135deg, #7ccfd0, #6ba9ff);
+}
+
+.controls {
+  display: none;
+  margin: 1.1rem auto 0;
+  max-width: 28rem;
+  line-height: 1.7;
+  color: #6b5a79;
+  font-size: 0.95rem;
+}
+
+.controls.show {
+  display: block;
+}
+
+.touch-controls {
+  position: absolute;
+  right: clamp(0.75rem, 3vw, 1.4rem);
+  bottom: clamp(0.75rem, 3vw, 1.4rem);
+  z-index: 2;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.touch-controls button {
+  width: 4.2rem;
+  height: 4.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 18px 44px rgba(91, 68, 124, 0.24);
+  color: var(--rose-dark);
+  font-size: 1.7rem;
+  font-weight: 900;
+  backdrop-filter: blur(12px);
+}
+
+#magicButton {
+  color: #6d4ba3;
+}
+
+@media (max-width: 700px) {
+  .hud {
+    align-items: flex-start;
+  }
+
+  .brand {
+    max-width: 9.6rem;
+    font-size: 0.82rem;
+  }
+
+  .meters {
+    max-width: 12rem;
+  }
+
+  .meter {
+    min-height: 2.15rem;
+    padding: 0.34rem 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .hearts {
+    min-width: 5.8rem;
+  }
+}
